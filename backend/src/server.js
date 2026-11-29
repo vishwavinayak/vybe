@@ -2,7 +2,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-
+import songRoutes from "./routes/songRoutes.js"
 import { pool } from "./config/database.js";
 
 dotenv.config();
@@ -25,8 +25,8 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-
-
+// Song routes
+app.use("/api/songs", songRoutes);
 
 app.get("/api/db-test", async (req, res) => {
   try {
