@@ -3,6 +3,8 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
+import { pool } from "./config/database.js";
+
 dotenv.config();
 
 const app = express();
@@ -23,6 +25,27 @@ app.get("/api/health", (req, res) => {
     });
 });
 
+
+
+
+app.get("/api/db-test", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT NOW()");
+
+    res.status(200).json({
+      success: true,
+      message: "PostgreSQL connected successfully",
+      time: result.rows[0].now
+    });
+  } catch (error) {
+    console.error("Database connection failed:", error);
+    res.status(500).json({
+                success: false,
+                message: "Database connection failed"
+            });
+  }
+  
+});
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
