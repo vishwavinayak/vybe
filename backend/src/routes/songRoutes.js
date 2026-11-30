@@ -1,6 +1,6 @@
 import express from "express";
 
-import { fetchAllSongs, addSong, fetchSongById, editSong, removeSong} from "../controllers/songControllers.js";
+import { fetchAllSongs, addSong, fetchSongById, editSong, removeSong, searchSongsController, fetchPaginatedSongs} from "../controllers/songControllers.js";
 
 const router = express.Router();
 
@@ -9,6 +9,12 @@ router.get("/", fetchAllSongs);
 
 // POST /api/songs
 router.post('/', addSong);
+
+// Search songs
+router.get("/search", searchSongsController);
+
+// by page
+router.get("/page", fetchPaginatedSongs);
 
 // GET song by id
 router.get("/:id", fetchSongById);

@@ -93,3 +93,85 @@ export const deleteSong = async (id) => {
 
     return result.rows[0];
 };
+
+
+// SEARCH SONGS
+export const searchSongs = async (searchTerm) => {
+    const query = `
+        SELECT *
+        FROM songs
+        WHERE title ILIKE $1
+           OR artist ILIKE $1
+        ORDER BY id ASC
+    `;
+    // ILIKE is case insensitive pattern matching so it will work even if it's upper/lower case
+    const values = [`%${searchTerm}%`];
+
+    const result = await pool.query(query, values);
+
+    return result.rows;
+};
+
+
+// Pagination
+
+export const getPaginatedSongs = async ({ // object destructuring
+    page,
+    limit,
+    artist,
+    sortBy,
+    order
+}) => {
+    const allowedSortColumns = { // dynamic sql
+        title: "title",
+        artist: "artist",
+        duration: "duration",
+        created_at: "created_at"
+    };
+
+    const sortColumn = allowedSortColumns[sortBy] || "id";
+    const sortOrder = order === "desc" ? "DESC" : "ASC"; // tenary operator
+
+    const offset = (page - 1) * limit;
+
+    const values = [];
+    let whereClause = "";
+
+    if (artist) {
+        values.push(`%${artist}%`);
+        whereClause = `WHERE artist ILIKE $${values.length}`;
+    }
+
+    values.push(limit);
+    const limitPosition = values.length;
+
+    values.push(offset);
+    const offsetPosition = values.length;
+
+    const query = `
+        SELECT *
+        FROM songs
+        ${whereClause}
+        ORDER BY ${sortColumn} ${sortOrder}
+        LIMIT $${limitPosition}
+        OFFSET $${offsetPosition}
+    `;
+
+    const result = await pool.query(query, values);
+
+    // return result.rows;
+    const countQuery = `
+        SELECT COUNT(*) AS total
+        FROM songs
+        ${whereClause}
+    `;
+    
+    const countValues = artist ? [`%${artist}%`] : [];
+    
+    const countResult = await pool.query(countQuery, countValues);
+    
+    return {
+        songs: result.rows,
+        total: Number(countResult.rows[0].total)
+    };
+};

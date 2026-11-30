@@ -1,4 +1,4 @@
-import { getAllSongs , createSong, getSongById, updateSong, deleteSong } from "../models/songModel.js";
+import { getAllSongs , createSong, getSongById, updateSong, deleteSong, searchSongs, getPaginatedSongs } from "../models/songModel.js";
 
 
 // GET all songs controller
@@ -226,6 +226,96 @@ export const removeSong = async (req, res) => {
         res.status(500).json({
             success: false,
             message: "Failed to delete song"
+        });
+    }
+};
+
+
+
+
+export const searchSongsController = async (req, res) => {
+    try {
+        const searchTerm = req.query.q;
+
+        if (!searchTerm || !searchTerm.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Search query is required"
+            });
+        }
+
+        const songs = await searchSongs(searchTerm.trim());
+
+        res.status(200).json({
+            success: true,
+            count: songs.length,
+            data: songs
+        });
+
+    } catch (error) {
+        console.error("Error searching songs:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to search songs"
+        });
+    }
+};
+
+
+export const fetchPaginatedSongs = async (req, res) => {
+    try {
+        const page = Number(req.query.page) || 1;
+        const limit = Number(req.query.limit) || 10;
+
+        const artist = req.query.artist;
+        const sortBy = req.query.sortBy || "id";
+        const order = (req.query.order || "asc").toLowerCase();
+
+        if (
+            !Number.isInteger(page) ||
+            !Number.isInteger(limit) ||
+            page < 1 ||
+            limit < 1 ||
+            limit > 100
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Page must be positive and limit must be between 1 and 100"
+            });
+        }
+
+        if (!["asc", "desc"].includes(order)) {
+            return res.status(400).json({
+                success: false,
+                message: "Order must be asc or desc"
+            });
+        }
+
+        const { songs, total } = await getPaginatedSongs({
+            page,
+            limit,
+            artist,
+            sortBy,
+            order
+        });
+
+        res.status(200).json({
+            success: true,
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit),
+            count: songs.length,
+            data: songs
+        });
+
+    } catch (error) {
+        console.error("Error fetching paginated songs:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch songs"
         });
     }
 };
