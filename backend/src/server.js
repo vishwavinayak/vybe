@@ -25,8 +25,9 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Song routes
-app.use("/api/songs", songRoutes);
+// Song routes 
+app.use("/api/songs", songRoutes); // This is route mounting - whenever a req starts with /api/songs, pass it to the songRoutes router.
+
 
 app.get("/api/db-test", async (req, res) => {
   try {
