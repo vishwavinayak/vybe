@@ -2,3 +2,6 @@ node_modules/
 .env
 *.log
 .DS_Store
+Nallaru_Po.mp3
+backend/uploads/
+.Claude/
