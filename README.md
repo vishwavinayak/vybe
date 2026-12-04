@@ -7,6 +7,7 @@ Vybe is a music-library API built with Node.js, Express, and PostgreSQL. It prov
 - REST API for song records
 - Search songs by title or artist
 - Paginated song listing with optional artist filtering and sorting
+- MP3 uploads with metadata stored in PostgreSQL and audio files saved under `backend/uploads/`
 - PostgreSQL connection health check
 
 ## Requirements
@@ -57,7 +58,8 @@ Base URL: `http://localhost:3000`
 | `GET` | `/api/health` | API health check |
 | `GET` | `/api/db-test` | Test the PostgreSQL connection |
 | `GET` | `/api/songs` | List all songs |
-| `POST` | `/api/songs` | Add a song |
+| `POST` | `/api/songs` | Add a song record with a `file_path` |
+| `POST` | `/api/songs/upload` | Upload an MP3 and create its song record |
 | `GET` | `/api/songs/search?q=term` | Search by title or artist |
 | `GET` | `/api/songs/page` | Get a paginated song list |
 | `GET` | `/api/songs/:id` | Get one song |
@@ -83,6 +85,20 @@ curl -X POST http://localhost:3000/api/songs \
   -d '{"title":"Midnight City","artist":"M83","album":"Hurry Up, We're Dreaming","duration":244,"cover_url":"https://example.com/cover.jpg","file_path":"/music/midnight-city.mp3"}'
 ```
 
+### Upload an MP3
+
+Send a `multipart/form-data` request to `/api/songs/upload`. The audio file must use the `audio` field, have an `.mp3` extension and an `audio/mpeg` content type, and be no larger than 20 MB. Include `title`, `artist`, and positive integer `duration` (in seconds); `album` and `cover_url` are optional. The server assigns a unique filename, saves the file in `backend/uploads/`, and stores its relative path in the song record.
+
+```sh
+curl -X POST http://localhost:3000/api/songs/upload \\
+  -F 'audio=@./midnight-city.mp3' \\
+  -F 'title=Midnight City' \\
+  -F 'artist=M83' \\
+  -F 'album=Hurry Up, We Are Dreaming' \\
+  -F 'duration=244' \\
+  -F 'cover_url=https://example.com/cover.jpg'
+```
+
 ### Pagination and filtering
 
 `GET /api/songs/page` accepts these query parameters:
@@ -101,9 +117,11 @@ Example: `/api/songs/page?page=2&limit=10&artist=M83&sortBy=title&order=desc`.
 backend/
   database/schema.sql     PostgreSQL songs table
   src/config/             Database connection
-  src/controllers/        Request handlers
-  src/models/              Database queries
-  src/routes/              Song API routes
-  src/server.js            Express app entry point
-frontend/                  Reserved for the frontend
+  src/controllers/         Request handlers
+  src/middleware/          MP3 upload configuration
+  src/models/               Database queries
+  src/routes/               Song API routes
+  src/server.js             Express app entry point
+  uploads/                  Uploaded audio files (created automatically)
+frontend/                   Reserved for the frontend
 ```
