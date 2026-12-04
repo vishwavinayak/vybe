@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MiniTunes - Music Player</title>
+    <title>MiniTunes</title>
 
     <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -18,10 +18,9 @@
         <aside class="sidebar">
             <h1 class="logo">MiniTunes</h1>
 
-            <nav>
+            <nav class="navigation">
                 <a href="#" class="nav-link active">Home</a>
                 <a href="#" class="nav-link">Your Library</a>
-                <a href="#" class="nav-link">Upload Music</a>
             </nav>
         </aside>
 
@@ -31,35 +30,33 @@
 
             <header class="top-bar">
                 <h2>Your Music</h2>
-                <button id="upload-button">+ Upload Song</button>
+
+                <button id="upload-button">
+                    + Upload Song
+                </button>
             </header>
 
             <section class="music-section">
                 <h2>Recently Added</h2>
 
                 <div id="song-list" class="song-grid">
-                    <!-- Songs will be rendered here using JavaScript -->
+                    <!-- JavaScript will render songs here -->
                 </div>
             </section>
 
         </main>
 
 
-        <!-- Music Player -->
+        <!-- Bottom Music Player -->
         <footer class="player">
 
             <div class="song-info">
-                <img
-                    id="player-cover"
-                    src="./assets/images/default-cover.png"
-                    alt="Album cover"
-                >
-
-                <div>
+                <div class="song-details">
                     <h4 id="player-title">No song selected</h4>
                     <p id="player-artist">Select a song to play</p>
                 </div>
             </div>
+
 
             <div class="player-controls">
 
@@ -85,8 +82,10 @@
 
             </div>
 
+
             <div class="volume-control">
                 <label for="volume">Volume</label>
+
                 <input
                     type="range"
                     id="volume"
