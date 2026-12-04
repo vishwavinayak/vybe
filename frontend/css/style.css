@@ -1,4 +1,8 @@
 
+/* =========================
+   1. Global Styles
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,40 +11,59 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #121212;
+    background-color: #121212;
     color: #ffffff;
 }
 
-.app-container {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    grid-template-rows: 1fr 90px;
-    height: 100vh;
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
-/* Sidebar */
+
+/* =========================
+   2. Main Application Layout
+========================= */
+
+.app-container {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    grid-template-rows: 1fr 100px;
+
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* =========================
+   3. Sidebar
+========================= */
 
 .sidebar {
-    background: #181818;
-    padding: 25px 20px;
-    grid-row: 1 / 2;
+    background-color: #181818;
+    padding: 30px 22px;
+    grid-row: 1;
 }
 
 .logo {
+    font-size: 25px;
     color: #a78bfa;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
 
-.sidebar nav {
+.navigation {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 }
 
 .nav-link {
-    color: #b3b3b3;
     text-decoration: none;
+    color: #a7a7a7;
     font-size: 15px;
+    font-weight: 600;
+    transition: color 0.2s;
 }
 
 .nav-link:hover,
@@ -48,10 +71,14 @@ body {
     color: #ffffff;
 }
 
-/* Main Content */
+
+/* =========================
+   4. Main Content
+========================= */
 
 .main-content {
-    padding: 30px;
+    background-color: #121212;
+    padding: 35px;
     overflow-y: auto;
 }
 
@@ -59,78 +86,119 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
 
-button {
-    cursor: pointer;
-    border: none;
+.top-bar h2 {
+    font-size: 28px;
 }
 
 #upload-button {
-    background: #8b5cf6;
-    color: white;
-    padding: 12px 20px;
+    background-color: #8b5cf6;
+    color: #ffffff;
+    padding: 12px 22px;
     border-radius: 25px;
-    font-weight: bold;
+    font-weight: 600;
+    transition: background-color 0.2s;
 }
 
 #upload-button:hover {
-    background: #7c3aed;
+    background-color: #7c3aed;
 }
 
+
+/* =========================
+   5. Song Library
+========================= */
+
 .music-section h2 {
+    font-size: 21px;
     margin-bottom: 25px;
 }
 
 .song-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(170px, 1fr)
+    );
+    gap: 22px;
 }
 
-/* Bottom Player */
+.song-card {
+    background-color: #1d1d1d;
+    padding: 15px;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.song-card:hover {
+    background-color: #292929;
+}
+
+.song-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.song-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.song-card p {
+    color: #a7a7a7;
+    font-size: 13px;
+}
+
+
+/* =========================
+   6. Bottom Music Player
+========================= */
 
 .player {
     grid-column: 1 / -1;
-    background: #181818;
-    border-top: 1px solid #333;
+
+    background-color: #181818;
+    border-top: 1px solid #333333;
+
     display: grid;
     grid-template-columns: 1fr 1.5fr 1fr;
+
     align-items: center;
-    padding: 15px 25px;
     gap: 20px;
+    padding: 15px 25px;
 }
+
+
+/* Song Information */
 
 .song-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
     min-width: 0;
-}
-
-.song-info img {
-    width: 55px;
-    height: 55px;
-    object-fit: cover;
-    border-radius: 5px;
 }
 
 .song-info h4 {
     font-size: 14px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .song-info p {
-    color: #aaa;
+    color: #a7a7a7;
     font-size: 12px;
 }
+
+
+/* Player Buttons */
 
 .player-controls {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .control-buttons {
@@ -141,53 +209,102 @@ button {
 
 .control-buttons button {
     background: transparent;
-    color: white;
+    color: #ffffff;
     font-size: 20px;
 }
 
-#play-button {
-    background: #8b5cf6;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
+.control-buttons button:hover {
+    color: #a78bfa;
 }
+
+#play-button {
+    background-color: #8b5cf6;
+    color: #ffffff;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+#play-button:hover {
+    background-color: #7c3aed;
+}
+
+
+/* Progress Bar */
 
 .progress-container {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
+}
+
+.progress-container span {
+    color: #a7a7a7;
     font-size: 11px;
-    color: #aaa;
 }
 
 #progress-bar {
     flex: 1;
+    cursor: pointer;
+    accent-color: #8b5cf6;
 }
+
+
+/* Volume */
 
 .volume-control {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
-    font-size: 12px;
+    gap: 12px;
 }
 
+.volume-control label {
+    color: #a7a7a7;
+    font-size: 13px;
+}
+
+#volume {
+    width: 100px;
+    accent-color: #8b5cf6;
+}
+
+
+/* =========================
+   7. Responsive Design
+========================= */
+
 @media (max-width: 700px) {
+
     .app-container {
         grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
     }
 
     .sidebar {
         display: none;
     }
 
+    .main-content {
+        padding: 20px;
+    }
+
+    .top-bar h2 {
+        font-size: 22px;
+    }
+
     .player {
         grid-template-columns: 1fr;
-        height: auto;
+        gap: 15px;
+        padding: 15px;
     }
 
     .volume-control {
         display: none;
     }
+
 }
